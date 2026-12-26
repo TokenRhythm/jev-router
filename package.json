@@ -1,0 +1,22 @@
+{
+  "name": "jev-router",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "adapters/*"
+  ],
+  "scripts": {
+    "build": "tsc -p packages/sdk && tsc -p adapters/dsh && node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "pack": "npm run build && npm pack --workspaces --pack-destination artifacts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "6.0.3",
+    "esbuild": "^0.27.3"
+  }
+}

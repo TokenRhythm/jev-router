@@ -1,0 +1,33 @@
+{
+  "name": "@tokenrhythm/jev-router",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "TokenRhythm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TokenRhythm/jev-router.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/TokenRhythm/jev-router/issues"
+  },
+  "homepage": "https://github.com/TokenRhythm/jev-router",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "bin": {"jev-doctor":"dist/doctor.js"},
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "description": "TypeScript SDK for model routing with NeoHorse-Jev-4B on TokenRhythm"
+}

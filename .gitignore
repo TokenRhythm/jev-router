@@ -1,0 +1,12 @@
+node_modules/
+dist/
+artifacts/
+*.tgz
+*.tsbuildinfo
+*.log
+.env*
+.DS_Store
+.jev-router*
+*.local.*
+packages/*/LICENSE
+adapters/*/LICENSE

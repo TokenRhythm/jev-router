@@ -1,0 +1,55 @@
+{
+  "name": "@tokenrhythm/dsh-jev-router",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "TokenRhythm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TokenRhythm/jev-router.git",
+    "directory": "adapters/dsh"
+  },
+  "bugs": {
+    "url": "https://github.com/TokenRhythm/jev-router/issues"
+  },
+  "homepage": "https://github.com/TokenRhythm/jev-router",
+  "files": [
+    "dist",
+    "LICENSE",
+    "cordis.patch.yml"
+  ],
+  "main": "./dist/index.js",
+  "bin": {"jev-doctor":"dist/doctor.js"},
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "dsh": "0.3.0-rc.4"
+  },
+  "description": "JEV Auto — select a physical model per user turn in DeepSeek Harness",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "jev",
+    "router"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.4",
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "devDependencies": {
+    "@tokenrhythm/jev-router": "0.1.0"
+  }
+}
