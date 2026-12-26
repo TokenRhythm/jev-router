@@ -10,7 +10,7 @@ export type Tier = keyof typeof criteria
 export interface Decision {
   choice: Tier
   probabilities: Partial<Record<Tier, number>>
-  traceId?: string
+  traceId?: string | undefined
 }
 export class JevError extends Error {
   constructor(readonly code: string, readonly status?: number, readonly traceId?: string,
