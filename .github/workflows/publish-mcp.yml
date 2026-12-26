@@ -19,7 +19,7 @@ jobs:
           echo 'e648d3fb336d7d80e3a4b3e4cdf34fd3af0aeec7c97f5e3d31ef38ef5f59b4e1  publisher.tar.gz' | sha256sum -c
           tar -xzf publisher.tar.gz mcp-publisher
           curl -fsSL --proto '=https' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
-          jq -e '.name == "io.github.tokenrhythm/jev-router" and .version == "0.2.0" and (.packages | length) == 1 and .packages[0].fileSha256 == "afc6e1204396ef6597a2e4ef31950d787006091a5a928b91537487dbaa1e9531"' server.json
+          jq -e '.name == "io.github.TokenRhythm/jev-router" and .version == "0.2.0" and (.packages | length) == 1 and .packages[0].fileSha256 == "afc6e1204396ef6597a2e4ef31950d787006091a5a928b91537487dbaa1e9531"' server.json
           ./mcp-publisher validate server.json
       - name: Register metadata with short-lived GitHub identity
         run: |

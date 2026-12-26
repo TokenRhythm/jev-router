@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tokenrhythm/jev-router",
+  "name": "io.github.TokenRhythm/jev-router",
   "title": "JEV Router",
   "description": "Recommend a suitable model tier for one task using the paid TokenRhythm JEV API.",
   "repository": {
