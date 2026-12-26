@@ -1,0 +1,50 @@
+{
+  "name": "jev-router",
+  "version": "0.2.0",
+  "publisher": "TokenRhythm",
+  "displayName": "JEV Router",
+  "description": "Recommend a model tier in VS Code Chat via the paid TokenRhythm JEV API.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TokenRhythm/jev-router.git"
+  },
+  "icon": "logo.png",
+  "main": "./extension.cjs",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "Chat"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "jevRouter.configure",
+        "title": "JEV Router: Configure TokenRhythm Key"
+      },
+      {
+        "command": "jevRouter.remove",
+        "title": "JEV Router: Remove TokenRhythm Key"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "tokenrhythm.jev",
+        "label": "JEV Router"
+      }
+    ]
+  },
+  "files": [
+    "extension.cjs",
+    "server.mjs",
+    "logo.png",
+    "LICENSE",
+    "README.md"
+  ]
+}

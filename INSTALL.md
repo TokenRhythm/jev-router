@@ -1,6 +1,8 @@
 # Install JEV Router from GitHub
 
 [Download the community preview](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) · [Host configuration](./community/README.md) · [DSH 0.1.0](./adapters/dsh/README.md)
+[Workflow components and VS Code](./integrations/README.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.TokenRhythm%2Fjev-router/versions/0.2.0)
+
 
 The code is Apache-2.0. JEV runs on TokenRhythm's paid API. [Register](https://tokenrhythm.studio/register), check [model access and price](https://tokenrhythm.studio/models) and supply a dedicated TOKENRHYTHM_API_KEY via a trusted secret store. Promotional credit alone may not grant access. Physical inference is billed separately. Omit secrets and sensitive data. An excerpt of up to 1,600 characters, tier criteria and a tools flag are sent to TokenRhythm. No local JEV weights or bundled credentials.
 
