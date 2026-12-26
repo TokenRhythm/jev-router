@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tokenrhythm/jev-router",
+  "title": "JEV Router",
+  "description": "Recommend a suitable model tier for one task using the paid TokenRhythm JEV API.",
+  "repository": {
+    "url": "https://github.com/TokenRhythm/jev-router",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/jev-router-0.2.0.mcpb",
+      "fileSha256": "afc6e1204396ef6597a2e4ef31950d787006091a5a928b91537487dbaa1e9531",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

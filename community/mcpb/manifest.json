@@ -1,0 +1,51 @@
+{
+  "manifest_version": "0.3",
+  "name": "jev-router",
+  "display_name": "JEV Router",
+  "version": "0.2.0",
+  "description": "Classify a task into a model tier using the paid TokenRhythm JEV API.",
+  "author": {
+    "name": "TokenRhythm",
+    "url": "https://github.com/TokenRhythm"
+  },
+  "homepage": "https://github.com/TokenRhythm/jev-router",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TokenRhythm/jev-router"
+  },
+  "license": "Apache-2.0",
+  "icon": "logo.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.mjs"
+      ],
+      "env": {
+        "TOKENRHYTHM_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "route_model",
+      "description": "Recommend a model tier for a task. Requires approval to share an excerpt with TokenRhythm."
+    }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "TokenRhythm API key",
+      "description": "Use a dedicated JEV-enabled API key. Each call may incur a charge.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22.18.0"
+    }
+  }
+}
