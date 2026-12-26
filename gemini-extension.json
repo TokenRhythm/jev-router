@@ -1,0 +1,12 @@
+{
+  "name": "jev-router",
+  "version": "0.2.0",
+  "mcpServers": {
+    "jev-router": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/community/server.mjs"
+      ]
+    }
+  }
+}

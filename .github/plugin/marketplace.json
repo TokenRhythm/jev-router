@@ -1,0 +1,15 @@
+{
+  "name": "tokenrhythm",
+  "owner": {
+    "name": "TokenRhythm",
+    "url": "https://github.com/TokenRhythm"
+  },
+  "plugins": [
+    {
+      "name": "jev-router",
+      "description": "Recommend a model tier for an explicitly shared task via the paid TokenRhythm JEV API.",
+      "source": "./plugins/jev-router",
+      "version": "0.2.0"
+    }
+  ]
+}

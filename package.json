@@ -8,15 +8,16 @@
   ],
   "scripts": {
     "build": "tsc -p packages/sdk && tsc -p adapters/dsh && node scripts/build.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs",
-    "pack": "npm run build && npm pack --workspaces --pack-destination artifacts"
+    "test": "npm run build:community && node --test tests/*.test.mjs",
+    "pack": "npm run build && npm pack --workspaces --pack-destination artifacts",
+    "build:community": "npm run build && node scripts/build-community.mjs"
   },
   "engines": {
     "node": ">=22.18.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "typescript": "6.0.3",
-    "esbuild": "^0.27.3"
+    "esbuild": "^0.28.2",
+    "typescript": "6.0.3"
   }
 }

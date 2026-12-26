@@ -1,0 +1,19 @@
+{
+  "name": "jev-router",
+  "version": "0.2.0",
+  "description": "Recommend a model tier for an explicitly shared task via the paid TokenRhythm JEV API.",
+  "author": {
+    "name": "TokenRhythm",
+    "url": "https://github.com/TokenRhythm"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/TokenRhythm/jev-router",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "JEV Router",
+    "shortDescription": "Recommend a model tier for an explicitly shared task via the paid TokenRhythm JEV API.",
+    "longDescription": "Share a short task with TokenRhythm JEV for a model tier recommendation. A paid API key and Node.js are required.",
+    "developerName": "TokenRhythm",
+    "category": "Developer Tools"
+  }
+}

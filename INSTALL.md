@@ -1,0 +1,60 @@
+# Install JEV Router from GitHub
+
+[Download the community preview](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) · [Host configuration](./community/README.md) · [DSH 0.1.0](./adapters/dsh/README.md)
+
+The code is Apache-2.0. JEV runs on TokenRhythm's paid API. [Register](https://tokenrhythm.studio/register), check [model access and price](https://tokenrhythm.studio/models) and supply a dedicated TOKENRHYTHM_API_KEY via a trusted secret store. Promotional credit alone may not grant access. Physical inference is billed separately. Omit secrets and sensitive data. An excerpt of up to 1,600 characters, tier criteria and a tools flag are sent to TokenRhythm. No local JEV weights or bundled credentials.
+
+## GitHub plugin catalogs
+
+Use Node.js 22.18+ with the key available to the skill process. These skills recommend a tier only. Ask the skill to recommend a tier for a task you explicitly consent to share. A model switch remains your decision.
+
+```sh
+# Claude Code
+claude plugin marketplace add TokenRhythm/jev-router
+claude plugin install jev-router@tokenrhythm
+
+# Codex
+codex plugin marketplace add TokenRhythm/jev-router
+codex plugin add jev-router@tokenrhythm
+
+# GitHub Copilot
+copilot plugin marketplace add TokenRhythm/jev-router
+copilot plugin install jev-router@tokenrhythm
+
+# Compatible Agent Skills hosts
+npx skills add TokenRhythm/jev-router --skill jev-router
+```
+
+## MCP, Cline, Gemini CLI and Qwen Code
+
+Clone the repository and check out `community-v0.2.0`. Configure an MCP server with stdio command `node` and a single argument pointing to the absolute path of `community/server.mjs`. No npm dependencies, build, HTTP listener or API key in the config file. Pass the key from the host's secure environment. If the host filters environment variables, explicitly allow the variable or use a local secret-manager launcher. Never put a key in a chat or commit it.
+
+For Cline add this entry under MCP servers, replacing the path with your own. Start the server, check that route_model appears, then authorize one call for a non-sensitive sample task.
+
+```json
+{"mcpServers":{"jev-router":{"command":"node","args":["/absolute/path/to/jev-router/community/server.mjs"],"disabled":false,"autoApprove":[]}}}
+```
+
+For Gemini CLI or Qwen Code use the matching extension archive and the [link instructions](./community/README.md). The server offers one tool, route_model. Example arguments are `{"task":"Translate Monday","tiers":["c0","c2"]}`. The response contains a tier and probabilities. On access or billing errors, stop and check the account. To uninstall, remove the MCP entry or unlink the extension and revoke the dedicated key.
+
+## Model routing and workflows
+
+| Host | Integration | Setup |
+| --- | --- | --- |
+| DSH | Selectable virtual model | [DSH](./adapters/dsh/README.md) |
+| Pi | Selectable virtual model | [Pi archive](./community/README.md) |
+| OpenClaw | Opt-in model resolution hook | [Hook configuration](./community/README.md) |
+| OpenCode | Opt-in text message hook | [Entry model](./community/README.md) |
+| Dify | Tool and IF/ELSE branch | [Dify](./adapters/dify/README.md) |
+| Hermes | Native, profile-scoped decision tool | [Hermes](./adapters/hermes/README.md) |
+| Node-RED | Tier and Switch node | [Node-RED](./community/README.md) |
+| LangChain | Model router middleware | [Python](./python/README.md) · [JavaScript](./community/README.md) |
+| LLM CLI | Text-only virtual model | [LLM CLI](./python/README.md) |
+
+## Reproduce validation
+
+Run `npm ci --ignore-scripts` followed by `npm test`. This builds the Node bundles, runs offline tests, and refreshes generated skill and MCP scripts. For Python use a clean Python 3.12 environment with `pip install build "langchain==1.7.1" "llm==0.38" "dify_plugin==0.11.2"`. Run `python -m build --wheel --outdir artifacts python`, install the wheel and run `python tests/host_python.py`.
+
+Run `python scripts/package-dify.py /path/to/dify` with the Dify plugin CLI and execute `python ../../../tests/host_dify.py` from artifacts/community/dify. Run `python scripts/sync-hosts.py` and `hermes plugins validate adapters/hermes --require-sdk --install-deps` for Hermes. For tests/host_js.mjs install the LangChain JS tarball, langchain, @langchain/core and @modelcontextprotocol/sdk in a separate test project. Copy that test there and execute it from the repository root.
+
+The preview includes host-specific tests and simulations. Actual availability and model dispatch depend on host versions, credentials and settings. GitHub distribution does not imply approval by external marketplaces.

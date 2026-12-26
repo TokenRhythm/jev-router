@@ -1,5 +1,7 @@
 # JEV Router
 
+[GitHub community packages and installation](./INSTALL.md) · [MCP setup](./INSTALL.md#mcp-cline-gemini-cli-and-qwen-code)
+
 **Choose a model per user turn with TokenRhythm NeoHorse-Jev-4B.** Your harness keeps its existing generation provider, tools and credentials. The router sends a short task excerpt to the [TokenRhythm API](https://tokenrhythm.studio/models) and maps the returned tier to a physical model you authorize.
 
 [中文使用说明](./README.zh-CN.md) · [DSH configuration](./adapters/dsh/README.md) · [TypeScript SDK](./packages/sdk/README.md) · [Data and security](./SECURITY.md)

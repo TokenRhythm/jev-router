@@ -1,0 +1,11 @@
+<script type="text/javascript">
+RED.nodes.registerType('jev-tier',{category:'function',color:'#BED9FC',defaults:{name:{value:""}},
+ inputs:1,outputs:1,icon:'function.svg',label:function(){return this.name || 'JEV tier'}})
+</script>
+<script type="text/html" data-template-name="jev-tier">
+<div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name"></div>
+<p>Sends a task excerpt from msg.payload to TokenRhythm. Each input can incur a fee.</p>
+</script>
+<script type="text/html" data-help-name="jev-tier">
+<p>Set TOKENRHYTHM_API_KEY in the process environment. Use a Switch node on msg.jev.tier (c0 to c3). Errors go to a Catch node. Do not send sensitive tasks.</p>
+</script>

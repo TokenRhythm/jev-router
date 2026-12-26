@@ -10,3 +10,8 @@ artifacts/
 *.local.*
 packages/*/LICENSE
 adapters/*/LICENSE
+
+__pycache__/
+*.pyc
+*.egg-info/
+python/build/
