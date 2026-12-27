@@ -1,0 +1,41 @@
+{
+  "connectors-v0.3.0": {
+    "astrbot_plugin_jev_router-0.3.0.zip": "f28c0ed0d1667781f05b962195baad97e2fbbfadbfe16a2f5d9c2b2bb953c6e1",
+    "make-editor.json": "5a3be3b1945a32b53bb1ba1469118e016e286e38b40068d726d40820eb50557d",
+    "n8n-nodes-tokenrhythm-jev-0.3.0.tgz": "e1145919da25aabf07390928d99d7eafa5a4a13206d13eb88bd1b9adf609f10d",
+    "SETUP.md": "0ddc931cb0853e4b057f2d71ccffd607991ff46fc51353736cfb01d9d1ee3fdc",
+    "SHA256SUMS-connectors.txt": "3011562dcbb9dee07bc9cad641cce3b76b7e033ecf488ad9a7fec1c88f2e82dd",
+    "sillytavern-0.3.0.zip": "0612ffcb4f690b29fb8000d1453dbae20e1087c7b92e51947e7cbf6d099c5a18",
+    "tokenrhythm-cherry-plugin-jev-router-0.3.0.tgz": "b169a298afcacca477b1de639cda3e9b70c384bc37149be3a2b1f476139653e8",
+    "tokenrhythm-jev-zapier-0.3.0.tgz": "000f4e4470d661923163c486630750428daedb5ef90176f343e15681f181543f",
+    "tokenrhythm-piece-jev-router-0.3.0.tgz": "e89e97c3afcfb05216663e81c5d1658d9ace2f6f8d58d63f750a4ac838926741",
+    "trae-openapi.json": "1ef73b3d524732cd165152a803e60a5286bed2f36fd3e8a1f458e3c025561529"
+  },
+  "v0.1.0": {
+    "SHA256SUMS": "49fb00807952c9aada6084f891ba72283d862a97711a1eb9a8e39346cad19cd9",
+    "tokenrhythm-dsh-jev-router-0.1.0.tgz": "281c225def1b054bf68533f19fcca6d273eb134fac957c75a12fbc86ed0efc45",
+    "tokenrhythm-jev-router-0.1.0.tgz": "8a418ae8ff7dc546a085c92655f13196b9bba51f0ecaa13526ecddaa704975f4"
+  },
+  "integrations-v0.2.0": {
+    "jev-router-0.2.0.vsix": "33d958af43b9264a459b625e950fff1da8c1f7e95a9a3045aaf09763a93ec53d",
+    "jev-router-comfyui.zip": "e20840937e1bf95ee6508e5a6d02fdbb6466f2efb12a41fc506d0c23168c164e",
+    "jev-router-fastgpt-0.2.0.pkg": "6af7388a5573e2c58ab9c9ee8af29b3a88967f9a72b5a32818240c0f39b69f98",
+    "jev-router-langflow.py": "7334566a7f0a1c6eb544c4c205ac02f827211d0fd38972bd8297c306fe92a3bc",
+    "jev-router-webui.py": "bab0560357c58e1dfca16c137bf6db9cb05857ecc5d3b25c0306784b71674630",
+    "SHA256SUMS-integrations.txt": "ed5eee1af874551936d952b237db74c4a467f0dbb921f7639df3d56762b01d7c"
+  },
+  "community-v0.2.0": {
+    "jev-router-0.2.0.mcpb": "afc6e1204396ef6597a2e4ef31950d787006091a5a928b91537487dbaa1e9531",
+    "jev-router-gemini-0.2.0.tar.gz": "a861e34f679026d9070f568a83e2c7e2fa9faa232ee4e680e68b3a17489cf7a5",
+    "jev-router-qwen-0.2.0.tar.gz": "994bbe8c333745a670620dba74c3d38b080accb7ac1d231509eb2dc6b82e61b3",
+    "jev_router-0.2.0.difypkg": "6eabc2cb57d3bdff159bcd9976a9518f6cc4e6ef991fa5e89ce5cab94f7cd202",
+    "SHA256SUMS-community.txt": "d5a648141e141b230fc73771eb09c7b8dd2f000662bba2a0a2a5831a17bcfa00",
+    "tokenrhythm-langchain-jev-router-0.2.0.tgz": "0e32d4f4ef4f8a8c9a0c9882e40175013a6ffb76c12cf12d53bd41fb18ca9e32",
+    "tokenrhythm-mcp-jev-router-0.2.0.tgz": "1bc41ac57e2e2bc38abd390f33a13c8cfee3cb425b47a246e704a7be1236b465",
+    "tokenrhythm-nodered-jev-router-0.2.0.tgz": "8eda7cc7d19088cb8c1cf3704ed2e6a4f2a2e96ed32f69c13cfafef8f6004adf",
+    "tokenrhythm-openclaw-jev-router-0.2.0.tgz": "4e2f335b99ba089105b4d0b1e4c9b3b86952ee61134d0cfa624903644d9dd12a",
+    "tokenrhythm-opencode-jev-router-0.2.0.tgz": "33db1a8bb73c559c0a1df803caa146c15f14fbf90ec37489f65d9efe25059cc6",
+    "tokenrhythm-pi-jev-router-0.2.0.tgz": "276462d7d0e898a5aeb9367c1a6c84fa11ad5a1e68372e1122d986fcb33246dd",
+    "tokenrhythm_jev_router-0.2.0-py3-none-any.whl": "690e33dc07d972de77dfa5d8ba93d00a84d06a4891f1d38255f8d51bc11a2af9"
+  }
+}

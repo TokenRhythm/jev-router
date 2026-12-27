@@ -1,0 +1,26 @@
+name: Publish the verified Python wheel
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'TokenRhythm/jev-router' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch only the tested wheel and check its exact digest
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cd dist
+          file=tokenrhythm_jev_router-0.2.0-py3-none-any.whl
+          curl -fsSL --retry 3 --proto '=https' "https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/$file" -o "$file"
+          echo "690e33dc07d972de77dfa5d8ba93d00a84d06a4891f1d38255f8d51bc11a2af9  $file" | sha256sum --check -
+      - name: Publish through the PyPI trusted publisher
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          verify-metadata: true
+          attestations: true
