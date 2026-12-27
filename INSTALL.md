@@ -25,6 +25,9 @@ copilot plugin install jev-router@tokenrhythm
 
 # Compatible Agent Skills hosts
 npx skills add TokenRhythm/jev-router --skill jev-router
+
+# Cursor skill
+npx skills add TokenRhythm/jev-router --skill jev-router -a cursor
 ```
 
 ## MCP, Cline, Gemini CLI and Qwen Code
@@ -40,6 +43,8 @@ For Cline add this entry under MCP servers, replacing the path with your own. St
 For Gemini CLI or Qwen Code use the matching extension archive and the [link instructions](./community/README.md). The server offers one tool, route_model. Example arguments are `{"task":"Translate Monday","tiers":["c0","c2"]}`. The response contains a tier and probabilities. On access or billing errors, stop and check the account. To uninstall, remove the MCP entry or unlink the extension and revoke the dedicated key.
 
 ## Model routing and workflows
+
+See [connector setup and paid call boundaries](./integrations/connectors/README.md) for n8n, Activepieces, Zapier, AstrBot, SillyTavern, Cherry Studio, Make and TRAE Lite. Editor templates require manual field mapping and in-host testing. The GitHub preview has no marketplace approval attached.
 
 | Host | Integration | Setup |
 | --- | --- | --- |

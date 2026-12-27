@@ -1,0 +1,11 @@
+{
+  "display_name": "TokenRhythm JEV Router",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "TokenRhythm",
+  "version": "0.3.0",
+  "minimum_client_version": "1.20.0",
+  "homePage": "https://github.com/TokenRhythm/jev-router"
+}

@@ -1,0 +1,16 @@
+# JEV Router connector preview
+
+These integrations are maintained by TokenRhythm. The Apache-2.0 code uses the paid TokenRhythm API. [Register](https://tokenrhythm.studio/register) and [check eligibility and rates](https://tokenrhythm.studio/models). Use a dedicated key. Only submit non-sensitive text. Each decision sends up to 1,600 task characters and four tier descriptions to https://tokenrhythm.studio/v1/decision. No chat history is required. Hosts may retain their inputs and execution logs. Disable automatic retries. On 401, 402, 403 or 429 stop and check your account before running again.
+
+The output is a recommendation. Branch on c0 for quick work, c1 for balanced tasks, c2 for deep reasoning or c3 for flagship models. Treat any other result as a failure. Generation is a separate operation.
+
+- n8n. Install the n8n-nodes-tokenrhythm-jev tarball in your self-hosted instance's custom nodes directory using npm. Restart n8n. Configure a TokenRhythm JEV API credential, connect the task to TokenRhythm JEV and branch with a Switch using the tier field. Each input item makes one paid call.
+- Activepieces. Import the piece-jev-router package as a private piece where supported. Create a Secret Text connection and choose Recommend a model tier. Use the tier output in a branch.
+- Zapier. Extract jev-zapier into a development project and install its dependencies. Link it to your own developer app using the Zapier CLI. Connection testing runs one paid decision with the sample Translate Monday. Run Recommend Model Tier with the task and branch on tier.
+- AstrBot. Extract astrbot_plugin_jev_router under data/plugins, configure TOKENRHYTHM_API_KEY only on the server, and restart. Only administrators should have access. Send /jev Translate Monday in a private chat.
+- SillyTavern 1.20+. Extract the sillytavern folder to public/scripts/extensions/third-party/jev-router and reload. Set the key using the TokenRhythm JEV key button under Extensions. Run /jev-tier Translate Monday | /echo. The slash command accesses only its explicit argument. SillyTavern handles the key on the server. Remove the saved key in its manager when uninstalling.
+- Cherry Studio. The community package uses the host secret store. Open JEV Router settings, save a dedicated key, then select Recommend tier. Requires a compatible desktop sandbox and access to the API. Remove the key before uninstalling.
+- Make. Copy each section of make-editor.json into the corresponding custom app editor. Connection verification sends one paid sample request. Use a private connection and a text-only task. The editor maps fields directly, so scrub input before use.
+- TRAE Lite. Import trae-openapi.json in the HTTP plugin editor. Configure a server-side bearer credential, lock the constant fields to the provided example and bind only state.current_request to an explicit task. Branch on answers.route.choice. Keep the plugin disabled if credential isolation or fixed parameters are unavailable.
+
+Build from the [source repository](https://github.com/TokenRhythm/jev-router) with npm ci --ignore-scripts, npm run build and node scripts/build-connectors.mjs. The output is under artifacts/connectors. These are development artifacts. Public listings require host-specific approval.

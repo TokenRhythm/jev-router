@@ -1,0 +1,6 @@
+name: astrbot_plugin_jev_router
+display_name: JEV 模型路由建议
+desc: 管理员通过 /jev 指令发送任务摘要到基元律动计费 API 并获取推荐档位。
+version: v0.3.0
+author: TokenRhythm
+repo: https://github.com/TokenRhythm/jev-router
