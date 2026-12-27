@@ -1,6 +1,6 @@
 # JEV Router
 
-[GitHub community packages and installation](./INSTALL.md) · [MCP setup](./INSTALL.md#mcp-cline-gemini-cli-and-qwen-code)
+[Signed downloads by host](./releases/DOWNLOADS.md) · [Installation](./INSTALL.md) · [MCP setup](./INSTALL.md#mcp-cline-gemini-cli-and-qwen-code)
 
 [Connector previews](./integrations/connectors/README.md) cover n8n, Activepieces, Zapier, AstrBot, SillyTavern and Cherry Studio. Make and TRAE Lite have editor templates. Review each host's requirements and test in a private workspace before enabling a paid workflow.
 

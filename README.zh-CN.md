@@ -1,6 +1,6 @@
 # JEV Router · 基元律动智能路由
 
-[多社区安装指南](./INSTALL.md) · [下载 GitHub 预览包](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0)
+[按平台下载已签名的插件和模板](./releases/DOWNLOADS.md) · [多社区安装指南](./INSTALL.md) · [验证文件签名](./releases/README.md)
 
 [新增适配与安装说明](./integrations/connectors/README.md) 包括 n8n、Activepieces、Zapier、AstrBot、SillyTavern、Cherry Studio，以及 Make 和 TRAE 轻量版编辑器模板。Cursor 可通过 `npx skills add TokenRhythm/jev-router --skill jev-router -a cursor` 安装。以上入口只返回推荐档位，工作流需要自行配置对应的模型分支。
 
