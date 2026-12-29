@@ -94,6 +94,27 @@ async function run(){
   assert.equal(count,9)
   console.log('PASS SillyTavern simulated command and providerRequests, no stored browser key')
   const make=archive('make-editor.json')
+  // Offline checks of the JavaScript-compatible subset of Make IML.
+  // Verify both stages in the Make editor before submitting the app.
+  const validation=make.communication.response.valid
+  assert.equal(validation,make.connection.communication.response.valid)
+  assert.match(validation,/^\{\{[A-Za-z0-9._+\-<>=! &|"()]+\}\}$/)
+  const accepts=(statusCode,body)=>Boolean(vm.runInNewContext(validation.slice(2,-2),
+    {statusCode,body},{timeout:500,contextCodeGeneration:{strings:false,wasm:false}}))
+  for(const tier of ['c0','c1','c2','c3']) {
+    const ok=structuredClone(data)
+    ok.answers.route.choice=tier
+    assert(accepts(200,ok))
+  }
+  for(const invalid of [null,{}, {...data,error:true}, {...data,model:'wrong'}, {model:data.model,answers:{}},
+    {model:data.model,answers:{route:{...data.answers.route,choice:'c9'}}}]) assert(!accepts(200,invalid))
+  for(const n of [undefined,null,'0',false,-1,1.1]){
+    const invalid=structuredClone(data)
+    invalid.answers.route.probabilities.c0=n
+    assert(!accepts(200,invalid))
+  }
+  for(const http of [301,401,402,403,429,503])assert(!accepts(http,data))
+  console.log('PASS Make response checks with local equivalent expressions')
   const spec=archive('trae-openapi.json')
   const schema=spec.paths['/v1/decision'].post.requestBody.content['application/json'].schema
   assert.equal(schema.additionalProperties,false)
