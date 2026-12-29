@@ -56,7 +56,7 @@ See [connector setup and paid call boundaries](./integrations/connectors/README.
 | OpenCode | Opt-in text message hook | [Entry model](./community/README.md) |
 | Dify | Tool and IF/ELSE branch | [Dify](./adapters/dify/README.md) |
 | Hermes | Native, profile-scoped decision tool | [Hermes](./adapters/hermes/README.md) |
-| n8n | Self-hosted classification and Switch | [npm 0.3.0](https://www.npmjs.com/package/n8n-nodes-tokenrhythm-jev/v/0.3.0) · [Inactive example](./integrations/n8n/examples/jev-manual.json) |
+| n8n | Self-hosted classification and Switch | [npm 0.3.1](https://www.npmjs.com/package/n8n-nodes-tokenrhythm-jev/v/0.3.1) · [Setup and credentials](./integrations/n8n/README.md) · [Inactive example](./integrations/n8n/examples/jev-manual.json) |
 | Node-RED | Tier and Switch node | [Flow Library](https://flows.nodered.org/node/@tokenrhythm/nodered-jev-router) · [Setup](./community/nodered.md) |
 | LangChain | Model router middleware | [Python](./python/README.md) · [JavaScript](./community/README.md) |
 | LLM CLI | Text-only virtual model | [LLM CLI](./python/README.md) |
@@ -67,7 +67,7 @@ Run `openclaw plugins install '@tokenrhythm/openclaw-jev-router@0.2.0'`. Review 
 
 ## Reproduce validation
 
-For the 0.3.1 n8n candidate, build the SDK from the root and run `npm ci --ignore-scripts`, `npm run build` and `npm test` in `integrations/n8n`. Run `node --test tests/host_n8n.mjs` from the root to compare the request and all four result tiers with the SDK. The connector preview builder keeps the original 0.3.0 adapter for regression tests.
+For n8n 0.3.1, build the SDK from the root and run `npm ci --ignore-scripts`, `npm run build`, `npm test` and `npm run scan` in `integrations/n8n`. Run `node --test tests/host_n8n.mjs` from the root to compare the request and all four result tiers with the SDK. The connector preview builder keeps the original 0.3.0 adapter for regression tests.
 
 Run `npm ci --ignore-scripts` followed by `npm test`. This builds the Node bundles, runs offline tests, and refreshes generated skill and MCP scripts. For Python use a clean Python 3.12 environment with `pip install build "langchain==1.7.1" "llm==0.38" "dify_plugin==0.11.2"`. Run `python -m build --wheel --outdir artifacts python`, install the wheel and run `python tests/host_python.py`.
 
