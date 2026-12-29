@@ -15,6 +15,10 @@ manifest = (out / "manifest.yaml").read_text(encoding="utf-8")
 version = re.search(r"^version: (\d+\.\d+\.\d+)$", manifest, re.MULTILINE)
 if not version or not re.search(r"^tags:\n  - [a-z_]+$", manifest, re.MULTILINE):
     raise ValueError("Expected a release version and a Dify marketplace category")
+if not re.search(r"^repo: https://github\.com/TokenRhythm/jev-router$", manifest, re.MULTILINE):
+    raise ValueError("Expected the public JEV Router source repository")
+if not re.search(r"^contact: [^@\s]+@[^@\s]+\.[^@\s]+$", manifest, re.MULTILINE):
+    raise ValueError("Expected a public Dify contact email")
 package = Path("artifacts") / f"jev_router-{version[1]}.difypkg"
 subprocess.run([sys.argv[1] if len(sys.argv) > 1 else "dify", "plugin", "package", str(out),
                 "-o", str(package)], check=True)

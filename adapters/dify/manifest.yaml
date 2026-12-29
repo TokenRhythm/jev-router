@@ -1,7 +1,9 @@
-version: 0.2.1
+version: 0.2.2
 type: plugin
 author: tokenrhythm
 name: jev_router
+repo: https://github.com/TokenRhythm/jev-router
+contact: qingrui.jiao@tokenrhythm.ai
 tags:
   - utilities
 label:

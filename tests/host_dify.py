@@ -35,6 +35,14 @@ with patch.object(jev_router, "HTTPSConnection") as connect:
     method, path, body, headers = conn.request.call_args.args
     assert method == "POST" and path == "/v1/decision"
     assert headers["Authorization"] == "Bearer " + key and b"private" not in body
+    mixed = json.loads(response.read.return_value)
+    mixed["error"] = {"message": "private"}
+    response.read.return_value = json.dumps(mixed).encode()
+    try:
+        list(tool.invoke(params))
+        raise AssertionError("HTTP 200 with an error selected a model")
+    except ValueError as e:
+        assert "INVALID_RESPONSE" in str(e) and "private" not in str(e)
     for status in (401, 402, 403, 429, 503):
         response.status = status
         response.read.return_value = b'MODEL_RECHARGE_REQUIRED private'
@@ -44,5 +52,5 @@ with patch.object(jev_router, "HTTPSConnection") as connect:
         except ValueError as e:
             assert "private" not in str(e) and key not in str(e)
             assert ("MODEL_RECHARGE_REQUIRED" if status == 403 else str(status)) in str(e)
-    assert conn.request.call_count == 6
-print("PASS Dify manifest, credentials, outputs, redaction and five HTTP errors")
+    assert conn.request.call_count == 7
+print("PASS Dify manifest, credentials, outputs, redaction, mixed HTTP 200 and five HTTP errors")
