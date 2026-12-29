@@ -22,6 +22,10 @@ Each version below is public on npm. We checked its registry signature, matched 
 | Activepieces | [`@tokenrhythm/piece-jev-router@0.3.0`](https://www.npmjs.com/package/@tokenrhythm/piece-jev-router/v/0.3.0) |
 | Cherry Studio | [`@tokenrhythm/cherry-plugin-jev-router@0.3.0`](https://www.npmjs.com/package/@tokenrhythm/cherry-plugin-jev-router/v/0.3.0) |
 
+## Python package on PyPI
+
+Install [tokenrhythm-jev-router 0.2.0](https://pypi.org/project/tokenrhythm-jev-router/0.2.0/) with the [LangChain or LLM CLI extra](../python/README.md). The PyPI wheel matches the signed GitHub file below. We verified its [publisher](https://github.com/TokenRhythm/jev-router/actions/runs/52450758680) with PyPI attestations and tested both extras in separate Python 3.12 environments with simulated API responses.
+
 ## GitHub release files
 
 | Host | Direct download | Release notes |

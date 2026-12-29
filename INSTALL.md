@@ -1,6 +1,6 @@
 # Install JEV Router
 
-[Browse the verified npm packages](./releases/DOWNLOADS.md#npm-packages) or choose a GitHub distribution below. Install only one copy of a plugin in each profile.
+Browse the [npm packages](./releases/DOWNLOADS.md#npm-packages), [Python package on PyPI](./python/README.md) or GitHub distributions below. Install only one copy of a plugin in each profile.
 
 [Download the community preview](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) · [Host configuration](./community/README.md) · [DSH 0.1.0](./adapters/dsh/README.md)
 [Workflow components and VS Code](./integrations/README.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.TokenRhythm%2Fjev-router/versions/0.2.0)
