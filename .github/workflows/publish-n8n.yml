@@ -1,0 +1,92 @@
+name: Check and publish the n8n community node
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha256:
+        description: Leave empty to build and scan only. Enter the reviewed package digest to publish 0.3.1.
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: n8n-0.3.1
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'TokenRhythm/jev-router' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: integrations/n8n
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Build only the MIT node and run the local scanner
+        run: |
+          set -euo pipefail
+          node -v
+          npm -v
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm test
+          npm run scan
+      - name: Check the package and print its digest
+        run: |
+          set -euo pipefail
+          npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
+          node - "$RUNNER_TEMP/pack.json" <<'NODE'
+          const assert = require('node:assert/strict')
+          const p = require('./package.json')
+          const [pack] = require(process.argv[2])
+          assert.equal(pack.filename, 'n8n-nodes-tokenrhythm-jev-0.3.1.tgz')
+          assert.equal(p.name, 'n8n-nodes-tokenrhythm-jev')
+          assert.equal(p.version, '0.3.1')
+          assert.equal(p.license, 'MIT')
+          assert.equal(p.author.name, 'TokenRhythm')
+          assert.match(p.author.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/)
+          assert.equal(p.repository.directory, 'integrations/n8n')
+          assert.equal(p.repository.url, 'git+https://github.com/TokenRhythm/jev-router.git')
+          assert.ok([p.main,...p.n8n.nodes,...p.n8n.credentials].every(f => p.files.includes(f)))
+          assert.deepEqual(pack.files.map(f => f.path).sort(),
+            ['LICENSE','README.md','package.json',...p.files].sort())
+          NODE
+          sha256sum n8n-nodes-tokenrhythm-jev-0.3.1.tgz
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: reviewed-n8n
+          path: integrations/n8n/n8n-nodes-tokenrhythm-jev-0.3.1.tgz
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: check
+    if: github.repository == 'TokenRhythm/jev-router' && github.ref == 'refs/heads/main' && inputs.approved_sha256 != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: reviewed-n8n
+      - name: Publish the exact reviewed bytes with npm provenance
+        env:
+          APPROVED: ${{ inputs.approved_sha256 }}
+        run: |
+          set -euo pipefail
+          file=n8n-nodes-tokenrhythm-jev-0.3.1.tgz
+          [[ "$APPROVED" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$APPROVED" "$file" | sha256sum --check -
+          npm -v
+          npm publish "./$file" --provenance --ignore-scripts --access public --registry=https://registry.npmjs.org

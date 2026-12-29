@@ -1,4 +1,10 @@
 {
+  "dify-v0.2.2": {
+    "jev_router-0.2.2.difypkg": "eb82da6aee71569eaa26d3bb73e39d3f337e0cd358ca25b0447cb4a7ad151fdf"
+  },
+  "n8n-v0.3.1": {
+    "n8n-nodes-tokenrhythm-jev-0.3.1.tgz": "0eed0eddf4dcad01ae09572b7a81f180e294684e9fb97ba80c4b2e5faadb17e2"
+  },
   "openwebui-v0.2.1": {
     "jev-router-webui-0.2.1.py": "f169a8df9d8fe56e0f2f8f213a7a98599014c4450338d54fe496748d81c6abc2",
     "jev-router-webui-0.2.1.json": "ee03416b4894248f9c63997d5bfe37cba563d07787f7b88d79351bd74cae9ad9"

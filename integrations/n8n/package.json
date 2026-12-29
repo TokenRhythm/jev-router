@@ -4,7 +4,8 @@
   "description": "Recommend a model tier using the paid TokenRhythm JEV API",
   "license": "MIT",
   "author": {
-    "name": "TokenRhythm"
+    "name": "TokenRhythm",
+    "email": "qingrui.jiao@tokenrhythm.ai"
   },
   "homepage": "https://github.com/TokenRhythm/jev-router/tree/main/integrations/n8n",
   "repository": {

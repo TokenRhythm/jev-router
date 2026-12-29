@@ -4,7 +4,7 @@ Use **Recommend Tier** to classify a task with NeoHorse-Jev-4B. The node makes o
 
 ## Installation and compatibility
 
-The registry currently offers the Apache-2.0 preview `n8n-nodes-tokenrhythm-jev@0.3.0` for self-hosted instances. This directory contains the 0.3.1 release candidate. The credential test described below requires the new build.
+Version 0.3.1 adds a credential test and uses the MIT license. The 0.3.0 preview retains its original Apache-2.0 license.
 
 On a self-hosted n8n instance where community nodes are enabled, open **Settings → Community nodes → Install** and enter `n8n-nodes-tokenrhythm-jev`. Review the source and installation risks before installing. See [n8n's installation guide](https://docs.n8n.io/integrations/community-nodes/installation/). This guide assumes self-hosting. Availability on n8n Cloud requires separate approval.
 
