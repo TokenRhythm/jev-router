@@ -57,7 +57,21 @@ jobs:
           assert.deepEqual(pack.files.map(f => f.path).sort(),
             ['LICENSE','README.md','package.json',...p.files].sort())
           NODE
-          sha256sum n8n-nodes-tokenrhythm-jev-0.3.1.tgz
+      - name: Compare the full tar stream and retain the signed release bytes
+        run: |
+          set -euo pipefail
+          file=n8n-nodes-tokenrhythm-jev-0.3.1.tgz
+          digest=$(node -p "require('../../releases/verified-assets.json')['n8n-v0.3.1']['$file']")
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          curl --proto '=https' --fail --silent --show-error --location --max-time 60 --retry 2 \
+            --max-filesize 1048576 -o "$RUNNER_TEMP/release.tgz" \
+            "https://github.com/TokenRhythm/jev-router/releases/download/n8n-v0.3.1/$file"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/release.tgz" | sha256sum --check -
+          # macOS and Linux can encode the same npm tar stream differently.
+          gzip -dc "$file" > "$RUNNER_TEMP/build.tar"
+          gzip -dc "$RUNNER_TEMP/release.tgz" | cmp "$RUNNER_TEMP/build.tar" -
+          cp "$RUNNER_TEMP/release.tgz" "$file"
+          sha256sum "$file"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: reviewed-n8n
