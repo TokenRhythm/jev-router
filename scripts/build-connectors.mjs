@@ -22,9 +22,12 @@ async function pack(id,name,entry,extra) {
   execFileSync('npm',['pack','--silent','--ignore-scripts','--pack-destination',resolve(base)],{cwd,stdio:'inherit'})
 }
 await mkdir(base,{recursive:true})
+// This target reproduces the original Apache preview for the connector tests.
+// Build and publish the standalone MIT node from integrations/n8n instead.
 await bundle('Jev.node','n8n/dist/nodes/Jev/Jev.node.js')
 await bundle('JevApi.credentials','n8n/dist/credentials/JevApi.credentials.js')
 await pack('n8n','n8n-nodes-tokenrhythm-jev','dist/nodes/Jev/Jev.node.js',{
+  version:'0.3.0',
   keywords:['n8n-community-node-package'],peerDependencies:{'n8n-workflow':'*'},
   n8n:{n8nNodesApiVersion:1,credentials:['dist/credentials/JevApi.credentials.js'],nodes:['dist/nodes/Jev/Jev.node.js']}})
 await bundle('activepieces','activepieces/index.js','cjs',['@activepieces/pieces-framework'])

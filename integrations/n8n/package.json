@@ -1,0 +1,56 @@
+{
+  "name": "n8n-nodes-tokenrhythm-jev",
+  "version": "0.3.1",
+  "description": "Recommend a model tier using the paid TokenRhythm JEV API",
+  "license": "MIT",
+  "author": {
+    "name": "TokenRhythm"
+  },
+  "homepage": "https://github.com/TokenRhythm/jev-router/tree/main/integrations/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TokenRhythm/jev-router.git",
+    "directory": "integrations/n8n"
+  },
+  "bugs": {
+    "url": "https://github.com/TokenRhythm/jev-router/issues"
+  },
+  "main": "dist/nodes/Jev/Jev.node.js",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "files": [
+    "dist/nodes/Jev/Jev.node.js",
+    "dist/nodes/Jev/decision.js",
+    "dist/nodes/Jev/jev.svg",
+    "dist/credentials/JevApi.credentials.js",
+    "examples/jev-manual.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('nodes/Jev/jev.svg','dist/nodes/Jev/jev.svg')\"",
+    "test": "node --test tests/*.test.cjs",
+    "scan": "scan-community-package ."
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/scan-community-package": "1.9.0",
+    "@n8n/tournament": "2.6.0",
+    "n8n-core": "3.7.4",
+    "n8n-workflow": "3.7.3",
+    "typescript": "6.0.3"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/JevApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Jev/Jev.node.js"
+    ]
+  }
+}

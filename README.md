@@ -80,4 +80,6 @@ The initial DSH release supports text and tools with one physical provider. Use 
 
 ### Contributing
 
-Add new hosts behind the shared SDK and test selection, continuation, errors, cancellation, and an actual clean install. Keep provider credentials and test records out of pull requests. See [Apache-2.0](./LICENSE).
+Add new hosts behind the shared SDK and test selection, continuation, errors, cancellation, and an actual clean install. Keep provider credentials and test records out of pull requests.
+
+The repository uses [Apache-2.0](./LICENSE). Only the standalone [n8n node](./integrations/n8n) uses [MIT](./integrations/n8n/LICENSE) from version 0.3.1. The published 0.3.0 preview retains its original license.

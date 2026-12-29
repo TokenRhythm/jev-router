@@ -8,6 +8,8 @@ Pi、OpenClaw 和 OpenCode 支持配置选模。Claude Code、Codex、Copilot、
 
 **在 DSH 里选择 JEV Auto 后，基元律动 JEV 负责选模，你配置的模型负责回答。** 当前提供 TypeScript SDK 和 DSH 0.3.0-rc.4 插件，支持同一提供方的文本、工具任务。
 
+仓库默认使用 [Apache-2.0](./LICENSE)。仅[独立 n8n 节点](./integrations/n8n)从 0.3.1 版起使用 [MIT](./integrations/n8n/LICENSE)。已发布的 0.3.0 版保留原许可。
+
 ## 准备
 
 1. 在 DSH 中先分别确认两个实体模型可用，记下提供方 ID 和模型 ID。请选择能处理相同工具和上下文的模型。执行模型的密钥仍由 DSH 管理。

@@ -1,0 +1,53 @@
+{
+  "name": "TokenRhythm JEV — manual paid example",
+  "active": false,
+  "nodes": [
+    {
+      "id": "db7d06e4-0abe-418e-b9d3-0a75dd4c9212",
+      "type": "n8n-nodes-base.manualTrigger",
+      "name": "Start",
+      "parameters": {},
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "9221c317-887e-493a-af69-b554c90247d9",
+      "type": "n8n-nodes-tokenrhythm-jev.jev",
+      "name": "JEV",
+      "parameters": {
+        "task": "={{ $json.text || 'Translate Monday' }}"
+      },
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "notesInFlow": true,
+      "notes": "One billed classification per input item. Use only non-sensitive text."
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "JEV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  }
+}

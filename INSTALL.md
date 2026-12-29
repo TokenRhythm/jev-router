@@ -6,7 +6,7 @@ Browse the [npm packages](./releases/DOWNLOADS.md#npm-packages), [Python package
 [Workflow components and VS Code](./integrations/README.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.TokenRhythm%2Fjev-router/versions/0.2.0)
 
 
-The code is Apache-2.0. JEV runs on TokenRhythm's paid API. [Register](https://tokenrhythm.studio/register), check [model access and price](https://tokenrhythm.studio/models) and supply a dedicated TOKENRHYTHM_API_KEY via a trusted secret store. Promotional credit alone may not grant access. Physical inference is billed separately. Omit secrets and sensitive data. An excerpt of up to 1,600 characters, tier criteria and a tools flag are sent to TokenRhythm. No local JEV weights or bundled credentials.
+The default license is Apache-2.0. Only the [standalone n8n package](./integrations/n8n/LICENSE) uses MIT starting with 0.3.1. JEV runs on TokenRhythm's paid API. [Register](https://tokenrhythm.studio/register), check [model access and price](https://tokenrhythm.studio/models) and supply a dedicated TOKENRHYTHM_API_KEY via a trusted secret store. Promotional credit alone may not grant access. Physical inference is billed separately. Omit secrets and sensitive data. An excerpt of up to 1,600 characters, tier criteria and a tools flag are sent to TokenRhythm. No local JEV weights or bundled credentials.
 
 ## GitHub plugin catalogs
 
@@ -52,15 +52,18 @@ See [connector setup and paid call boundaries](./integrations/connectors/README.
 | --- | --- | --- |
 | DSH | Selectable virtual model | [DSH](./adapters/dsh/README.md) |
 | Pi | Selectable virtual model | [Pi archive](./community/README.md) |
-| OpenClaw | Opt-in model resolution hook | [Hook configuration](./community/README.md) |
+| OpenClaw | Opt-in model resolution hook | [npm 0.2.0](https://www.npmjs.com/package/@tokenrhythm/openclaw-jev-router/v/0.2.0) · [Hook configuration](./community/README.md) |
 | OpenCode | Opt-in text message hook | [Entry model](./community/README.md) |
 | Dify | Tool and IF/ELSE branch | [Dify](./adapters/dify/README.md) |
 | Hermes | Native, profile-scoped decision tool | [Hermes](./adapters/hermes/README.md) |
+| n8n | Self-hosted classification and Switch | [npm 0.3.0](https://www.npmjs.com/package/n8n-nodes-tokenrhythm-jev/v/0.3.0) · [Inactive example](./integrations/n8n/examples/jev-manual.json) |
 | Node-RED | Tier and Switch node | [Flow Library](https://flows.nodered.org/node/@tokenrhythm/nodered-jev-router) · [Setup](./community/nodered.md) |
 | LangChain | Model router middleware | [Python](./python/README.md) · [JavaScript](./community/README.md) |
 | LLM CLI | Text-only virtual model | [LLM CLI](./python/README.md) |
 
 ## Reproduce validation
+
+For the 0.3.1 n8n candidate, build the SDK from the root and run `npm ci --ignore-scripts`, `npm run build` and `npm test` in `integrations/n8n`. Run `node --test tests/host_n8n.mjs` from the root to compare the request and all four result tiers with the SDK. The connector preview builder keeps the original 0.3.0 adapter for regression tests.
 
 Run `npm ci --ignore-scripts` followed by `npm test`. This builds the Node bundles, runs offline tests, and refreshes generated skill and MCP scripts. For Python use a clean Python 3.12 environment with `pip install build "langchain==1.7.1" "llm==0.38" "dify_plugin==0.11.2"`. Run `python -m build --wheel --outdir artifacts python`, install the wheel and run `python tests/host_python.py`.
 
