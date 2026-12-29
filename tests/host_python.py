@@ -31,3 +31,13 @@ with patch.object(jev_router, "HTTPSConnection") as connect:
         assert virtual.prompt("debug").text() == "deep:debug"
     assert conn.request.call_count == 2
     print("PASS LLM CLI model registration and dispatch")
+    response.read.return_value = json.dumps({
+        **json.loads(response.read.return_value), "error": {"message": "upstream failure"}
+    }).encode()
+    try:
+        jev_router.decide("debug", ("c0", "c2"))
+    except jev_router.JevError as exc:
+        assert str(exc) == "INVALID_RESPONSE"
+    else:
+        raise AssertionError("HTTP 200 error must stop model selection")
+    print("PASS error envelope on HTTP 200")

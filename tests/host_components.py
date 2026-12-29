@@ -1,6 +1,7 @@
 """Run with lfx installed after scripts/export-components.py. No network."""
 import asyncio
 import importlib.util
+import json
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -44,6 +45,11 @@ with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", TOKENRHYT
 
 
 async def check_pipe():
+    artifact = Path("artifacts/jev-router-webui-0.2.1")
+    item, = json.loads(Path(str(artifact) + ".json").read_text())
+    assert set(item) == {"id", "name", "content", "meta"}
+    assert item["id"] == "jev_router"
+    assert item["content"] == Path(str(artifact) + ".py").read_text() == Path("artifacts/jev-router-webui.py").read_text()
     module = load("webui", "artifacts/jev-router-webui.py")
     pipe = module.Pipe()
     pipe.valves.FAST_MODEL = "a"
@@ -69,6 +75,23 @@ async def check_pipe():
             pass
         module.decide.assert_called_once_with("hello", ("c0","c2"))
         pipe.valves.FAST_MODEL = "a"
+        for kwargs in ({"__files__": ["x"]}, {"__tools__": {"x": True}},
+                       {"__metadata__": {"tool_ids": ["x"]}},
+                       {"__metadata__": {"user_message": {"files": ["x"]}}},
+                       {"__metadata__": {"features": {"web_search": True}}}):
+            try:
+                await pipe.pipe(body, {"id": "test"}, request, **kwargs)
+                raise AssertionError("unsupported metadata allowed")
+            except ValueError:
+                pass
+        for extra in ({"files": ["x"]}, {"tool_calls": ["x"]}, {"content": "password=fixture"}):
+            msg = {**body["messages"][-1], **extra}
+            try:
+                await pipe.pipe({**body, "messages": [msg]}, {"id": "test"}, request)
+                raise AssertionError("unsupported input allowed")
+            except ValueError:
+                pass
+        module.decide.assert_called_once()
         with patch.object(module.asyncio, "to_thread", side_effect=asyncio.CancelledError):
             try:
                 await pipe.pipe(body, {"id":"test"}, request)

@@ -1,4 +1,8 @@
 {
+  "openwebui-v0.2.1": {
+    "jev-router-webui-0.2.1.py": "f169a8df9d8fe56e0f2f8f213a7a98599014c4450338d54fe496748d81c6abc2",
+    "jev-router-webui-0.2.1.json": "ee03416b4894248f9c63997d5bfe37cba563d07787f7b88d79351bd74cae9ad9"
+  },
   "connectors-v0.3.2": {
     "make-editor-0.3.2.json": "a76e8c8c0ef3b4959dead2260afe436e29056895c25e944162cc823b9b624ccd"
   },
