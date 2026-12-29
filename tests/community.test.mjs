@@ -48,6 +48,15 @@ test('OpenCode mutates the designated text model only',async()=>{
   await run([{type:'text',text:'debug'}])
   assert.equal(msg.model.modelID,'manual')
 })
+test('Node-RED package meets Flow Library discovery requirements',()=>{
+  const pkg=require('../artifacts/community/nodered/package.json')
+  assert.equal(pkg.name,'@tokenrhythm/nodered-jev-router')
+  assert.ok(pkg.keywords.includes('node-red'))
+  assert.equal(pkg['node-red'].nodes['jev-tier'],'index.js')
+  for(const file of ['README.md','index.js','index.html']) assert.ok(pkg.files.includes(file))
+  const readme=require('node:fs').readFileSync(new URL('../artifacts/community/nodered/README.md',import.meta.url),'utf8')
+  for(const value of [pkg.name+'@'+pkg.version,'msg.jev.tier','TOKENRHYTHM_API_KEY']) assert.ok(readme.includes(value))
+})
 test('Node-RED preserves payload and reports API error via done',async()=>{
   let node,handler
   require('../artifacts/community/nodered/index.js')({nodes:{

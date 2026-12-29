@@ -14,7 +14,9 @@ const bundles = {
   mcp: {bin:{'jev-mcp':'index.js'},keywords:['mcp','model-context-protocol']},
   langchain: {peerDependencies:{langchain:'>=1.6.14 <2'}},
   opencode: {keywords:['opencode-plugin']},
-  nodered: {'node-red':{nodes:{'jev-tier':'index.js'}}},
+  nodered: {version:'0.2.1',description:'Route a Node-RED text message by model tier using the paid TokenRhythm JEV API',
+    keywords:['node-red','jev','model-routing'],homepage:repository+'#readme',
+    'node-red':{nodes:{'jev-tier':'index.js'}}},
 }
 async function bundle(file,outfile,format='esm',cli=false) {
   await build({entryPoints:['community/'+file],outfile,bundle:true,format,platform:'node',target:'node22',
@@ -38,7 +40,7 @@ for(const [id,fields] of Object.entries(bundles)) {
   }
   await json(dir+'package.json',{...common,name,description:'TokenRhythm JEV model routing for '+id,type:cjs?'commonjs':'module',main:'./index.js',files,...fields})
   await copyFile('LICENSE',dir+'LICENSE')
-  await copyFile('community/README.md',dir+'README.md')
+  await copyFile(cjs?'community/nodered.md':'community/README.md',dir+'README.md')
   execFileSync('npm',['pack','--ignore-scripts','--silent','--pack-destination',resolve('artifacts')],{cwd:dir,stdio:'inherit'})
 }
 const skill='skills/jev-router/'
