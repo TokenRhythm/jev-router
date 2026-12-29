@@ -1,7 +1,9 @@
-version: 0.2.0
+version: 0.2.1
 type: plugin
 author: tokenrhythm
 name: jev_router
+tags:
+  - utilities
 label:
   en_US: JEV Router
   zh_Hans: JEV 智能选模

@@ -1,4 +1,7 @@
 {
+  "dify-v0.2.1": {
+    "jev_router-0.2.1.difypkg": "f686a32717d8a810a0c329bdc93dfd96576c3ffa518fcadd07cb49a101f2b218"
+  },
   "connectors-v0.3.0": {
     "astrbot_plugin_jev_router-0.3.0.zip": "f28c0ed0d1667781f05b962195baad97e2fbbfadbfe16a2f5d9c2b2bb953c6e1",
     "make-editor.json": "5a3be3b1945a32b53bb1ba1469118e016e286e38b40068d726d40820eb50557d",
