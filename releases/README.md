@@ -1,6 +1,6 @@
 # Verifying JEV Router downloads
 
-[Download by host](./DOWNLOADS.md) · [GitHub attestation](https://github.com/TokenRhythm/jev-router/attestations/88205617) · [Signed bundle](./release-integrity-88205617.jsonl)
+[Download by host](./DOWNLOADS.md) · [GitHub attestation](https://github.com/TokenRhythm/jev-router/attestations/88225962) · [Signed bundle](./release-integrity-88225962.jsonl)
 
 The manifest records exact GitHub Release file names and SHA-256 digests. Verify all the files locally with Python 3.10+ and curl.
 
@@ -17,6 +17,6 @@ gh attestation verify tokenrhythm-dsh-jev-router-0.1.0.tgz \
   --predicate-type 'https://github.com/TokenRhythm/jev-router/attestations/release-integrity/v1'
 ```
 
-Add `--bundle releases/release-integrity-88205617.jsonl` to use the checked-in signature bundle. It covers the 36 files listed in the [pinned manifest](https://github.com/TokenRhythm/jev-router/blob/c2573e170bfd9f034bfd7b5d204daf40309ba5e1/releases/verified-assets.json). Build provenance, publisher agreements, publisher identity checks and marketplace approval are separate.
+Add `--bundle releases/release-integrity-88225962.jsonl` to use the checked-in signature bundle. It covers the 38 files listed in the [pinned manifest](https://github.com/TokenRhythm/jev-router/blob/a9c5a9979d48f6c2db3b83ec2c3629efa566a0ea/releases/verified-assets.json). Build provenance, publisher agreements, publisher identity checks and marketplace approval are separate.
 
 The Python release workflow runs only on manual dispatch from main. It verifies the existing Python wheel, then requests a short-lived PyPI credential through trusted publishing. It needs a matching PyPI publisher for project `tokenrhythm-jev-router`, owner `TokenRhythm`, repository `jev-router`, workflow `publish-pypi.yml` and no environment. It publishes the same Python distribution for both extras, `[langchain]` and `[cli]`. Never commit an API token.
