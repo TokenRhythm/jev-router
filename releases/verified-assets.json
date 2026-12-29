@@ -1,4 +1,8 @@
 {
+  "langflow-v0.2.1": {
+    "tokenrhythm_jev_langflow-0.2.1-py3-none-any.whl": "d450405dbf8d51c71acad6980ed21eec59fda4031fce90685fd767bab4b1931e",
+    "jev-router-langflow-0.2.1.py": "33b85e02b2ee4c0cfba595955fe348931fe4f2b8bc321c2f3f51b542863e07d8"
+  },
   "python-v0.2.1": {
     "tokenrhythm_jev_router-0.2.1-py3-none-any.whl": "2155815fdbb4955dec31df86d13403934eb5cd546743107138fd25f7b0667024"
   },

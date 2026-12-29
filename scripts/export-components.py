@@ -7,7 +7,13 @@ out = Path("artifacts")
 out.mkdir(exist_ok=True)
 source = Path("python/jev_router/__init__.py").read_text()
 for component, filename in (("langflow", "component"), ("webui", "pipe")):
-    host = Path(f"integrations/{component}/{filename}.py").read_text()
+    if component == "langflow":
+        host = Path("integrations/langflow/src/tokenrhythm_jev_langflow/components/tokenrhythm/component.py").read_text()
+        # Inline the client only for manual Custom Component imports.
+        assert host.count("from jev_router import decide\n") == 1
+        host = host.replace("from jev_router import decide\n", "")
+    else:
+        host = Path(f"integrations/{component}/{filename}.py").read_text()
     content = host + "\n\n" + source
     (out / f"jev-router-{component}.py").write_text(content)
     if component == "webui":

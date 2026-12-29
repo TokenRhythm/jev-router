@@ -15,5 +15,6 @@ __pycache__/
 *.pyc
 *.egg-info/
 python/build/
+integrations/langflow/build/
 
 integrations/fastgpt/*.pkg

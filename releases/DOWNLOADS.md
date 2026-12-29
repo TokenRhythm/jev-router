@@ -1,6 +1,6 @@
 # JEV Router downloads
 
-[Setup and billing](../INSTALL.md) · [Connector setup](../integrations/connectors/README.md) · [Signed statement](https://github.com/TokenRhythm/jev-router/attestations/88301893) · [Verify a download](./README.md)
+[Setup and billing](../INSTALL.md) · [Connector setup](../integrations/connectors/README.md) · [Signed statement](https://github.com/TokenRhythm/jev-router/attestations/88415691) · [Verify a download](./README.md)
 
 Download the file for your host and verify it before installation. These GitHub previews use the paid TokenRhythm API. [Register](https://tokenrhythm.studio/register), check [access and rates](https://tokenrhythm.studio/models), and use a dedicated key. Only share non-sensitive tasks. Private import may require a developer account. Editor templates require platform configuration. See the release notes for platform-specific test coverage.
 
@@ -24,7 +24,7 @@ Each version below is public on npm. We checked its registry signature, matched 
 
 ## Python package on PyPI
 
-Install [tokenrhythm-jev-router 0.2.0](https://pypi.org/project/tokenrhythm-jev-router/0.2.0/) with the [LangChain or LLM CLI extra](../python/README.md). The PyPI wheel matches the signed GitHub file below. We verified its [publisher](https://github.com/TokenRhythm/jev-router/actions/runs/52450758680) with PyPI attestations and tested both extras in separate Python 3.12 environments with simulated API responses.
+Install [tokenrhythm-jev-router 0.2.1](https://pypi.org/project/tokenrhythm-jev-router/0.2.1/) with the [LangChain or LLM CLI extra](../python/README.md). The PyPI wheel matches the signed GitHub file below. We verified its [publisher](https://github.com/TokenRhythm/jev-router/actions/runs/52543957245) with PyPI attestations and tested both extras in separate Python 3.12 environments with simulated API responses.
 
 ## GitHub release files
 
@@ -49,7 +49,7 @@ Use the 0.3.2 Make preview for testing. Earlier Make templates accepted malforme
 | OpenClaw | [tokenrhythm-openclaw-jev-router-0.2.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm-openclaw-jev-router-0.2.0.tgz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | OpenCode 1.19.5 | [tokenrhythm-opencode-jev-router-0.2.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm-opencode-jev-router-0.2.0.tgz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | Pi | [tokenrhythm-pi-jev-router-0.2.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm-pi-jev-router-0.2.0.tgz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
-| LangChain Python and LLM CLI | [tokenrhythm_jev_router-0.2.0-py3-none-any.whl](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm_jev_router-0.2.0-py3-none-any.whl) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
+| LangChain Python and LLM CLI | [tokenrhythm_jev_router-0.2.1-py3-none-any.whl](https://github.com/TokenRhythm/jev-router/releases/download/python-v0.2.1/tokenrhythm_jev_router-0.2.1-py3-none-any.whl) | [python-v0.2.1](https://github.com/TokenRhythm/jev-router/releases/tag/python-v0.2.1) |
 | VS Code and Open VSX | [jev-router-0.2.0.vsix](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-0.2.0.vsix) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |
 | ComfyUI | [jev-router-comfyui.zip](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-comfyui.zip) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |
 | FastGPT | [jev-router-fastgpt-0.2.0.pkg](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-fastgpt-0.2.0.pkg) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |

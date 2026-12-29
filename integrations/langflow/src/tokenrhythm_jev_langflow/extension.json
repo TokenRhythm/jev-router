@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.langflow.org/extension/v1.json",
+  "id": "tokenrhythm-jev-langflow",
+  "version": "0.2.1",
+  "name": "TokenRhythm JEV",
+  "description": "Select a model tier using the paid TokenRhythm JEV API.",
+  "lfx": {
+    "compat": [
+      "1"
+    ]
+  },
+  "bundles": [
+    {
+      "name": "tokenrhythm",
+      "path": "components/tokenrhythm",
+      "display_name": "TokenRhythm",
+      "icon": "Route"
+    }
+  ]
+}

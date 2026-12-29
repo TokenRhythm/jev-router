@@ -1,4 +1,5 @@
-"""Append the shared client for a single-file import using scripts/export-components.py."""
+"""JEV model-tier selection for Langflow."""
+from jev_router import decide
 from lfx.custom import Component
 from lfx.io import MultilineInput, Output, SecretStrInput
 from lfx.schema.message import Message
