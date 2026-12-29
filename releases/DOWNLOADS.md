@@ -1,6 +1,6 @@
 # JEV Router downloads
 
-[Setup and billing](../INSTALL.md) · [Connector setup](../integrations/connectors/README.md) · [Signed statement](https://github.com/TokenRhythm/jev-router/attestations/87491296) · [Verify a download](./README.md)
+[Setup and billing](../INSTALL.md) · [Connector setup](../integrations/connectors/README.md) · [Signed statement](https://github.com/TokenRhythm/jev-router/attestations/88190927) · [Verify a download](./README.md)
 
 Download the file for your host and verify it before installation. These GitHub previews use the paid TokenRhythm API. [Register](https://tokenrhythm.studio/register), check [access and rates](https://tokenrhythm.studio/models), and use a dedicated key. Only share non-sensitive tasks. Private import may require a developer account. Editor templates require platform configuration. See the release notes for platform-specific test coverage.
 
@@ -31,7 +31,8 @@ Each version below is public on npm. We checked its registry signature, matched 
 | MCP desktop bundle | [jev-router-0.2.0.mcpb](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/jev-router-0.2.0.mcpb) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | Gemini CLI | [jev-router-gemini-0.2.0.tar.gz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/jev-router-gemini-0.2.0.tar.gz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | Qwen Code | [jev-router-qwen-0.2.0.tar.gz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/jev-router-qwen-0.2.0.tar.gz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
-| Dify | [jev_router-0.2.0.difypkg](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/jev_router-0.2.0.difypkg) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
+| Dify | [jev_router-0.2.1.difypkg](https://github.com/TokenRhythm/jev-router/releases/download/dify-v0.2.1/jev_router-0.2.1.difypkg) | [dify-v0.2.1](https://github.com/TokenRhythm/jev-router/releases/tag/dify-v0.2.1) |
+| Dify (previous) | [jev_router-0.2.0.difypkg](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/jev_router-0.2.0.difypkg) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | LangChain JS | [tokenrhythm-langchain-jev-router-0.2.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm-langchain-jev-router-0.2.0.tgz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | MCP server | [tokenrhythm-mcp-jev-router-0.2.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm-mcp-jev-router-0.2.0.tgz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
 | Node-RED | [tokenrhythm-nodered-jev-router-0.2.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/community-v0.2.0/tokenrhythm-nodered-jev-router-0.2.0.tgz) | [community-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/community-v0.2.0) |
