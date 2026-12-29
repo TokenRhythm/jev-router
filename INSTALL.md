@@ -56,7 +56,7 @@ See [connector setup and paid call boundaries](./integrations/connectors/README.
 | OpenCode | Opt-in text message hook | [Entry model](./community/README.md) |
 | Dify | Tool and IF/ELSE branch | [Dify](./adapters/dify/README.md) |
 | Hermes | Native, profile-scoped decision tool | [Hermes](./adapters/hermes/README.md) |
-| Node-RED | Tier and Switch node | [Node-RED](./community/README.md) |
+| Node-RED | Tier and Switch node | [Flow Library](https://flows.nodered.org/node/@tokenrhythm/nodered-jev-router) · [Setup](./community/nodered.md) |
 | LangChain | Model router middleware | [Python](./python/README.md) · [JavaScript](./community/README.md) |
 | LLM CLI | Text-only virtual model | [LLM CLI](./python/README.md) |
 

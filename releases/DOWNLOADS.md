@@ -17,7 +17,7 @@ Each version below is public on npm. We checked its registry signature, matched 
 | OpenCode | [`@tokenrhythm/opencode-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/opencode-jev-router/v/0.2.0) |
 | Pi | [`@tokenrhythm/pi-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/pi-jev-router/v/0.2.0) |
 | LangChain JS | [`@tokenrhythm/langchain-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/langchain-jev-router/v/0.2.0) |
-| Node-RED | [`@tokenrhythm/nodered-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/nodered-jev-router/v/0.2.0) |
+| [Node-RED Flow Library](https://flows.nodered.org/node/@tokenrhythm/nodered-jev-router) | [`@tokenrhythm/nodered-jev-router@0.2.1`](https://www.npmjs.com/package/@tokenrhythm/nodered-jev-router/v/0.2.1) |
 | n8n | [`n8n-nodes-tokenrhythm-jev@0.3.0`](https://www.npmjs.com/package/n8n-nodes-tokenrhythm-jev/v/0.3.0) |
 | Activepieces | [`@tokenrhythm/piece-jev-router@0.3.0`](https://www.npmjs.com/package/@tokenrhythm/piece-jev-router/v/0.3.0) |
 | Cherry Studio | [`@tokenrhythm/cherry-plugin-jev-router@0.3.0`](https://www.npmjs.com/package/@tokenrhythm/cherry-plugin-jev-router/v/0.3.0) |
