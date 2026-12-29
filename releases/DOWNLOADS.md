@@ -13,7 +13,7 @@ Each version below is public on npm. We checked its registry signature, matched 
 | DSH | [`@tokenrhythm/dsh-jev-router@0.1.0`](https://www.npmjs.com/package/@tokenrhythm/dsh-jev-router/v/0.1.0) |
 | TypeScript SDK | [`@tokenrhythm/jev-router@0.1.0`](https://www.npmjs.com/package/@tokenrhythm/jev-router/v/0.1.0) |
 | MCP Server | [`@tokenrhythm/mcp-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/mcp-jev-router/v/0.2.0) |
-| OpenClaw | [`@tokenrhythm/openclaw-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/openclaw-jev-router/v/0.2.0) |
+| OpenClaw | [`@tokenrhythm/openclaw-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/openclaw-jev-router/v/0.2.0) · [ClawHub](https://clawhub.ai/tokenrhythm/plugins/openclaw-jev-router) |
 | OpenCode | [`@tokenrhythm/opencode-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/opencode-jev-router/v/0.2.0) |
 | Pi | [`@tokenrhythm/pi-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/pi-jev-router/v/0.2.0) |
 | LangChain JS | [`@tokenrhythm/langchain-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/langchain-jev-router/v/0.2.0) |

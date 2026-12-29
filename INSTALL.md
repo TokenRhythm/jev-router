@@ -52,7 +52,7 @@ See [connector setup and paid call boundaries](./integrations/connectors/README.
 | --- | --- | --- |
 | DSH | Selectable virtual model | [DSH](./adapters/dsh/README.md) |
 | Pi | Selectable virtual model | [Pi archive](./community/README.md) |
-| OpenClaw | Opt-in model resolution hook | [npm 0.2.0](https://www.npmjs.com/package/@tokenrhythm/openclaw-jev-router/v/0.2.0) · [Hook configuration](./community/README.md) |
+| OpenClaw | Opt-in model resolution hook | [ClawHub](https://clawhub.ai/tokenrhythm/plugins/openclaw-jev-router) · [npm 0.2.0](https://www.npmjs.com/package/@tokenrhythm/openclaw-jev-router/v/0.2.0) · [Hook configuration](./community/README.md) |
 | OpenCode | Opt-in text message hook | [Entry model](./community/README.md) |
 | Dify | Tool and IF/ELSE branch | [Dify](./adapters/dify/README.md) |
 | Hermes | Native, profile-scoped decision tool | [Hermes](./adapters/hermes/README.md) |
@@ -60,6 +60,10 @@ See [connector setup and paid call boundaries](./integrations/connectors/README.
 | Node-RED | Tier and Switch node | [Flow Library](https://flows.nodered.org/node/@tokenrhythm/nodered-jev-router) · [Setup](./community/nodered.md) |
 | LangChain | Model router middleware | [Python](./python/README.md) · [JavaScript](./community/README.md) |
 | LLM CLI | Text-only virtual model | [LLM CLI](./python/README.md) |
+
+### OpenClaw from ClawHub
+
+Run `openclaw plugins install '@tokenrhythm/openclaw-jev-router@0.2.0'`. Review the conversation access request before approving it. The configuration key is `tokenrhythm-jev-router`. Only enable routing for tasks you can share with TokenRhythm. See the [hook settings and billing notes](./community/README.md).
 
 ## Reproduce validation
 
