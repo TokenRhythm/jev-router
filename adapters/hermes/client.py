@@ -44,7 +44,7 @@ def decide(task, tiers=("c0", "c1", "c2", "c3"), *, api_key=None, tools=False):
     try:
         conn.request("POST", "/v1/decision", json.dumps(body).encode(), {
             "Content-Type": "application/json", "Authorization": "Bearer " + key,
-            "User-Agent": "jev-router-python/0.2.0"})
+            "User-Agent": "jev-router-python/0.2.1"})
         response = conn.getresponse()
         raw = response.read(65536)
         if response.status != 200:
@@ -54,7 +54,8 @@ def decide(task, tiers=("c0", "c1", "c2", "c3"), *, api_key=None, tools=False):
         data = json.loads(raw)
         answer = data["answers"]["route"]
         tier, probs = answer["choice"], answer["probabilities"]
-        if (data["model"] != MODEL or tier not in choices or not isinstance(probs, dict)
+        if (data.get("error") is not None or data["model"] != MODEL
+                or tier not in choices or not isinstance(probs, dict)
                 or set(probs) != set(choices)
                 or not all(type(n) in (float, int) and 0 <= n <= 1 for n in probs.values())):
             raise JevError("INVALID_RESPONSE")

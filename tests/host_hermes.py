@@ -34,10 +34,15 @@ def check():
         assert (method, url) == ("POST", "/v1/decision")
         assert headers["Authorization"] == "Bearer test-profile"
         assert b"hidden" not in body and len(json.loads(body)["state"]["current_request"]) <= 1600
-        resp.status = 403
+        resp.read.return_value = json.dumps({
+            **json.loads(resp.read.return_value), "error": {"message": "upstream failure"}
+        }).encode()
         assert isinstance(hermes.tokenrhythm_jev_route(context, "hello"), ToolError)
         assert conn.request.call_count == 2
-    print("PASS Hermes active profile, four tiers, clipping, redaction and 403 without retry")
+        resp.status = 403
+        assert isinstance(hermes.tokenrhythm_jev_route(context, "hello"), ToolError)
+        assert conn.request.call_count == 3
+    print("PASS Hermes active profile, four tiers, clipping, redaction, HTTP 200 error and 403 without retry")
 
 
 if __name__ == "__main__":

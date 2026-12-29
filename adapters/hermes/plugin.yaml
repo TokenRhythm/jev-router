@@ -1,5 +1,5 @@
 name: tokenrhythm-jev-router
-version: "0.2.0"
+version: "0.2.1"
 description: "Recommend a model tier for a task using the paid TokenRhythm JEV API."
 requires_hermes: ">=1.1.0"
 requires_env:
