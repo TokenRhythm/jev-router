@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tokenrhythm-jev-router"
 description = "TokenRhythm model routing client, LangChain middleware and optional LLM CLI adapter"
-version = "0.2.0"
+version = "0.2.1"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 readme = "README.md"

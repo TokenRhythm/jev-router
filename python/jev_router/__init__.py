@@ -45,7 +45,7 @@ def decide(task, tiers=("c0", "c1", "c2", "c3"), *, api_key=None, tools=False):
     try:
         conn.request("POST", "/v1/decision", json.dumps(body).encode(), {
             "Content-Type": "application/json", "Authorization": "Bearer " + key,
-            "User-Agent": "jev-router-python/0.2.0"})
+            "User-Agent": "jev-router-python/0.2.1"})
         response = conn.getresponse()
         raw = response.read(65536)
         if response.status != 200:

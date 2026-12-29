@@ -4,13 +4,13 @@ Requires Python 3.10+. Set TOKENRHYTHM_API_KEY using the host's secret store. A 
 
 ## Install from PyPI
 
-Choose the command for your host in its Python environment. Both extras use the same [version 0.2.0 wheel](https://pypi.org/project/tokenrhythm-jev-router/0.2.0/).
+Choose the command for your host in its Python environment. Both extras use the same [version 0.2.1 wheel](https://pypi.org/project/tokenrhythm-jev-router/0.2.1/).
 
 | Host | Command |
 | --- | --- |
-| Python SDK only | `python -m pip install "tokenrhythm-jev-router==0.2.0"` |
-| LangChain | `python -m pip install "tokenrhythm-jev-router[langchain]==0.2.0"` |
-| LLM CLI | `python -m pip install "tokenrhythm-jev-router[cli]==0.2.0"` |
+| Python SDK only | `python -m pip install "tokenrhythm-jev-router==0.2.1"` |
+| LangChain | `python -m pip install "tokenrhythm-jev-router[langchain]==0.2.1"` |
+| LLM CLI | `python -m pip install "tokenrhythm-jev-router[cli]==0.2.1"` |
 
 For a routing decision, use `from jev_router import decide` and call `decide("Translate Monday", ["c0", "c2"])`. The returned probabilities describe the classifier's prediction. They do not measure accuracy.
 

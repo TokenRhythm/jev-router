@@ -1,4 +1,7 @@
 {
+  "python-v0.2.1": {
+    "tokenrhythm_jev_router-0.2.1-py3-none-any.whl": "2155815fdbb4955dec31df86d13403934eb5cd546743107138fd25f7b0667024"
+  },
   "dify-v0.2.2": {
     "jev_router-0.2.2.difypkg": "eb82da6aee71569eaa26d3bb73e39d3f337e0cd358ca25b0447cb4a7ad151fdf"
   },
