@@ -13,6 +13,16 @@
 | `@tokenrhythm/jev-router` | Node.js SDK with task filtering, turn deduplication, strict choice validation and failure handling |
 | `@tokenrhythm/dsh-jev-router` | DeepSeek Harness bundle adding the `jev-router/auto` virtual model. Tested with DSH 0.3.0-rc.4 |
 
+### Install from npm
+
+See [all npm packages and exact versions](./releases/DOWNLOADS.md#npm-packages). For DSH, choose one installation method per profile. The npm plugin includes the routing SDK.
+
+```sh
+dsh plugin --profile headless add @tokenrhythm/dsh-jev-router@0.1.0
+```
+
+For a standalone Node.js project, run `npm install @tokenrhythm/jev-router@0.1.0`.
+
 ### DSH Git installation
 
 The repository root provides the DSH 0.1.0 Git bundle, with the same runtime as the [DSH archive](https://github.com/TokenRhythm/jev-router/releases/tag/v0.1.0). Install a single copy per profile. Use the Node.js versions supported by DSH 0.3.0-rc.4 (24.22.3 or newer on the 24.x line, or at least 26.13.1).

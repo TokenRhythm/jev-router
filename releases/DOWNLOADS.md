@@ -4,6 +4,26 @@
 
 Download the file for your host and verify it before installation. These GitHub previews use the paid TokenRhythm API. [Register](https://tokenrhythm.studio/register), check [access and rates](https://tokenrhythm.studio/models), and use a dedicated key. Only share non-sensitive tasks. Private import may require a developer account. Editor templates require platform configuration. See the release notes for platform-specific test coverage.
 
+## npm packages
+
+Each version below is public on npm. We checked its registry signature, matched the downloaded tarball to the signed GitHub release, and tested it in an isolated Node.js project using simulated JEV responses. Use your host's plugin manager for extensions. A package can be available on npm while its community listing is under review.
+
+| Host | Exact version |
+| --- | --- |
+| DSH | [`@tokenrhythm/dsh-jev-router@0.1.0`](https://www.npmjs.com/package/@tokenrhythm/dsh-jev-router/v/0.1.0) |
+| TypeScript SDK | [`@tokenrhythm/jev-router@0.1.0`](https://www.npmjs.com/package/@tokenrhythm/jev-router/v/0.1.0) |
+| MCP Server | [`@tokenrhythm/mcp-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/mcp-jev-router/v/0.2.0) |
+| OpenClaw | [`@tokenrhythm/openclaw-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/openclaw-jev-router/v/0.2.0) |
+| OpenCode | [`@tokenrhythm/opencode-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/opencode-jev-router/v/0.2.0) |
+| Pi | [`@tokenrhythm/pi-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/pi-jev-router/v/0.2.0) |
+| LangChain JS | [`@tokenrhythm/langchain-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/langchain-jev-router/v/0.2.0) |
+| Node-RED | [`@tokenrhythm/nodered-jev-router@0.2.0`](https://www.npmjs.com/package/@tokenrhythm/nodered-jev-router/v/0.2.0) |
+| n8n | [`n8n-nodes-tokenrhythm-jev@0.3.0`](https://www.npmjs.com/package/n8n-nodes-tokenrhythm-jev/v/0.3.0) |
+| Activepieces | [`@tokenrhythm/piece-jev-router@0.3.0`](https://www.npmjs.com/package/@tokenrhythm/piece-jev-router/v/0.3.0) |
+| Cherry Studio | [`@tokenrhythm/cherry-plugin-jev-router@0.3.0`](https://www.npmjs.com/package/@tokenrhythm/cherry-plugin-jev-router/v/0.3.0) |
+
+## GitHub release files
+
 | Host | Direct download | Release notes |
 | --- | --- | --- |
 | DSH plugin | [tokenrhythm-dsh-jev-router-0.1.0.tgz](https://github.com/TokenRhythm/jev-router/releases/download/v0.1.0/tokenrhythm-dsh-jev-router-0.1.0.tgz) | [v0.1.0](https://github.com/TokenRhythm/jev-router/releases/tag/v0.1.0) |

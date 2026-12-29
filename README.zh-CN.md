@@ -16,7 +16,15 @@ Pi、OpenClaw 和 OpenCode 支持配置选模。Claude Code、Codex、Copilot、
 
 ## 安装与启用
 
-已下载压缩包可直接安装。也可以用 Node.js 22.18 及以上版本从源码构建。
+可在 [npm 包清单](./releases/DOWNLOADS.md#npm-packages)中找到各平台的包名和固定版本。DSH 插件内含路由 SDK，每个配置只需安装一份。使用 DSH 0.3.0-rc.4 时，请选择该版本支持的 Node.js 运行环境。
+
+```sh
+dsh plugin --profile tui add @tokenrhythm/dsh-jev-router@0.1.0
+```
+
+独立 Node.js 项目可运行 `npm install @tokenrhythm/jev-router@0.1.0` 接入 SDK。
+
+如果需要自行构建 DSH 插件，可使用以下命令。
 
 ```sh
 git clone https://github.com/TokenRhythm/jev-router.git
