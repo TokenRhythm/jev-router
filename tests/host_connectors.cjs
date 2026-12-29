@@ -49,6 +49,8 @@ async function run(){
   assert.deepEqual(validateApp(compileApp(app)),[])
   const z={request:async opt=>{
     assert.equal(opt.redirect,'manual')
+    assert.equal(opt.throwForThrottlingEarly,false)
+    assert.equal(opt.skipThrowForStatus,true)
     inspect(opt.url,opt.body,opt.headers)
     return {data,status}
   }}
@@ -93,6 +95,11 @@ async function run(){
   console.log('PASS SillyTavern simulated command and providerRequests, no stored browser key')
   const make=archive('make-editor.json')
   const spec=archive('trae-openapi.json')
+  const schema=spec.paths['/v1/decision'].post.requestBody.content['application/json'].schema
+  assert.equal(schema.additionalProperties,false)
+  assert.equal(schema.properties.state.additionalProperties,false)
+  assert.deepEqual(schema.properties.state.properties.context.properties.requires_tools.enum,[false])
+  assert.equal(new RegExp(schema.properties.state.properties.current_request.pattern).test('   '),false)
   const body=spec.paths['/v1/decision'].post.requestBody.content['application/json'].example
   assert.equal(spec.servers[0].url+'/v1/decision',endpoint)
   assert.deepEqual(body,make.connection.communication.body)

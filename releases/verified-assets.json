@@ -1,4 +1,8 @@
 {
+  "connectors-v0.3.1": {
+    "trae-openapi-0.3.1.json": "40217eb7844902c85b961dfec7e424b0279012ded175483804c88614eb59b319",
+    "tokenrhythm-jev-zapier-0.3.1.tgz": "32bb64ab6c96f47106a4af524cdd29bd5c6bfe73180459787122a75fe2c779f9"
+  },
   "nodered-v0.2.1": {
     "tokenrhythm-nodered-jev-router-0.2.1.tgz": "63ebab4920fb57fc06667eba5a795d84321a99c161eb214d1ac3afa7fe1a706a"
   },

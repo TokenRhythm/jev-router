@@ -30,7 +30,7 @@ await pack('n8n','n8n-nodes-tokenrhythm-jev','dist/nodes/Jev/Jev.node.js',{
 await bundle('activepieces','activepieces/index.js','cjs',['@activepieces/pieces-framework'])
 await pack('activepieces','@tokenrhythm/piece-jev-router','index.js',{dependencies:{'@activepieces/pieces-framework':'0.32.0'}})
 await bundle('zapier','zapier/index.js','cjs',['zapier-platform-core'],'module.exports = module.exports.app')
-await pack('zapier','@tokenrhythm/jev-zapier','index.js',{private:true,dependencies:{'zapier-platform-core':'19.4.0'}})
+await pack('zapier','@tokenrhythm/jev-zapier','index.js',{version:'0.3.1',private:true,dependencies:{'zapier-platform-core':'19.4.0'}})
 for (const side of ['server','ui']) {
   await bundle('cherry-'+side,'cherry/com.cherryai.studio/'+side+'/index.mjs','esm',['@cherrystudio/plugin-sdk/*','react'])
 }
@@ -67,9 +67,18 @@ const fixed = value=>({type:'string',enum:[value],default:value})
 const request = obj({model:fixed(MODEL),state:obj({current_request:{type:'string',minLength:1,maxLength:1600,description:'Only the non-sensitive user task.'},
   context:obj({requires_tools:{type:'boolean',default:false}})}),questions:obj({route:obj({type:fixed('choice'),
     instructions:fixed(template.questions.route.instructions),criteria:obj(Object.fromEntries(Object.entries(criteria).map(([k,v])=>[k,fixed(v)])))})})})
+// Only the task may vary in the TRAE HTTP editor.
+function lockTraeFields(field) {
+  if(field.type!=='object') return
+  field.additionalProperties=false
+  Object.values(field.properties).forEach(lockTraeFields)
+}
+lockTraeFields(request)
+request.properties.state.properties.current_request.pattern='\\S'
+request.properties.state.properties.context.properties.requires_tools.enum=[false]
 const response=obj({model:fixed(MODEL),answers:obj({route:obj({choice:{type:'string',enum:Object.keys(criteria)},
   probabilities:{type:'object',additionalProperties:{type:'number',minimum:0,maximum:1}}})})})
-await write('trae-openapi.json',{openapi:'3.0.3',info:{title:'TokenRhythm JEV Router',version,
+await write('trae-openapi.json',{openapi:'3.0.3',info:{title:'TokenRhythm JEV Router',version:'0.3.1',
   description:'Recommend a model tier for an explicitly supplied non-sensitive task using the paid JEV API.'},
   servers:[{url:'https://tokenrhythm.studio'}],components:{securitySchemes:{jevKey:{type:'http',scheme:'bearer'}}},security:[{jevKey:[]}],
   paths:{'/v1/decision':{post:{operationId:'recommendTier',summary:'Recommend a tier (paid)',

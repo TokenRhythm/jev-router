@@ -4,12 +4,12 @@ async function recommend(z,bundle,task) {
   const headers = authorization(bundle.authData.apiKey)
   return route(task,async (url,body)=>{
     const res = await z.request({url,method:'POST',headers,body:JSON.stringify(body),
-      redirect:'manual',skipThrowForStatus:true,timeout:5000})
+      redirect:'manual',skipThrowForStatus:true,throwForThrottlingEarly:false,timeout:5000})
     return {status:res.status,data:res.data}
   })
 }
 export const app = {
-  version:'0.3.0',platformVersion:version,
+  version:'0.3.1',platformVersion:version,
   authentication:{
     type:'custom',
     fields:[{key:'apiKey',label:'TokenRhythm API Key',type:'password',required:true,
