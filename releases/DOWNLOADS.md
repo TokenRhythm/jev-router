@@ -1,6 +1,6 @@
 # JEV Router downloads
 
-[Setup and billing](../INSTALL.md) · [Connector setup](../integrations/connectors/README.md) · [Signed statement](https://github.com/TokenRhythm/jev-router/attestations/88415691) · [Verify a download](./README.md)
+[Setup and billing](../INSTALL.md) · [Connector setup](../integrations/connectors/README.md) · [Signed statement](https://github.com/TokenRhythm/jev-router/attestations/88419074) · [Verify a download](./README.md)
 
 Download the file for your host and verify it before installation. These GitHub previews use the paid TokenRhythm API. [Register](https://tokenrhythm.studio/register), check [access and rates](https://tokenrhythm.studio/models), and use a dedicated key. Only share non-sensitive tasks. Private import may require a developer account. Editor templates require platform configuration. See the release notes for platform-specific test coverage.
 
@@ -53,7 +53,7 @@ Use the 0.3.2 Make preview for testing. Earlier Make templates accepted malforme
 | VS Code and Open VSX | [jev-router-0.2.0.vsix](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-0.2.0.vsix) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |
 | ComfyUI | [jev-router-comfyui.zip](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-comfyui.zip) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |
 | FastGPT | [jev-router-fastgpt-0.2.0.pkg](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-fastgpt-0.2.0.pkg) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |
-| Langflow | [jev-router-langflow.py](https://github.com/TokenRhythm/jev-router/releases/download/integrations-v0.2.0/jev-router-langflow.py) | [integrations-v0.2.0](https://github.com/TokenRhythm/jev-router/releases/tag/integrations-v0.2.0) |
+| [Langflow](../integrations/langflow/README.md) | [Extension wheel](https://github.com/TokenRhythm/jev-router/releases/download/langflow-v0.2.1/tokenrhythm_jev_langflow-0.2.1-py3-none-any.whl) · [Custom Component](https://github.com/TokenRhythm/jev-router/releases/download/langflow-v0.2.1/jev-router-langflow-0.2.1.py) | [langflow-v0.2.1](https://github.com/TokenRhythm/jev-router/releases/tag/langflow-v0.2.1) |
 | Open WebUI 0.2.1 (preview) | [Python source](https://github.com/TokenRhythm/jev-router/releases/download/openwebui-v0.2.1/jev-router-webui-0.2.1.py) · [Functions import](https://github.com/TokenRhythm/jev-router/releases/download/openwebui-v0.2.1/jev-router-webui-0.2.1.json) | [openwebui-v0.2.1](https://github.com/TokenRhythm/jev-router/releases/tag/openwebui-v0.2.1) |
 | AstrBot | [astrbot_plugin_jev_router-0.3.0.zip](https://github.com/TokenRhythm/jev-router/releases/download/connectors-v0.3.0/astrbot_plugin_jev_router-0.3.0.zip) | [connectors-v0.3.0](https://github.com/TokenRhythm/jev-router/releases/tag/connectors-v0.3.0) |
 | Make editor template (preview) | [make-editor-0.3.2.json](https://github.com/TokenRhythm/jev-router/releases/download/connectors-v0.3.2/make-editor-0.3.2.json) | [connectors-v0.3.2](https://github.com/TokenRhythm/jev-router/releases/tag/connectors-v0.3.2) |

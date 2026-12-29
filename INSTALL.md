@@ -59,6 +59,7 @@ See [connector setup and paid call boundaries](./integrations/connectors/README.
 | n8n | Self-hosted classification and Switch | [npm 0.3.1](https://www.npmjs.com/package/n8n-nodes-tokenrhythm-jev/v/0.3.1) · [Setup and credentials](./integrations/n8n/README.md) · [Inactive example](./integrations/n8n/examples/jev-manual.json) |
 | Node-RED | Tier and Switch node | [Flow Library](https://flows.nodered.org/node/@tokenrhythm/nodered-jev-router) · [Setup](./community/nodered.md) |
 | LangChain | Model router middleware | [Python](./python/README.md) · [JavaScript](./community/README.md) |
+| Langflow | Model tier and conditional routing | [Extension setup](./integrations/langflow/README.md) · [0.2.1 downloads](https://github.com/TokenRhythm/jev-router/releases/tag/langflow-v0.2.1) |
 | LLM CLI | Text-only virtual model | [LLM CLI](./python/README.md) |
 
 ### OpenClaw from ClawHub
